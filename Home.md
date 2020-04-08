@@ -4,17 +4,16 @@ https://www.atlassian.com/git/tutorials/dotfiles
 Not really sure if this is required...\
 `echo "dotfiles" > "${HOME}/.gitignore"`
 
-### This goes in your shell's rc file```bash
-git() {
-    if [ "$1" = "add" -o "$1" = "stage" ]; then
-        if [ "$2" = "." ]; then
-            printf "'git %s .' is currently disabled by your Git wrapper.\n" "$1";
-        else
-            command git "$@";
-        fi
-    else
-        command git "$@";
-    fi;
+### This goes in your shell's rc file
+```bash
+dotfiles () {
+  for var in "$@"; do
+    if test "${var}" = "."; then
+      printf "STOP."
+      return 1
+    fi
+  done
+  git --git-dir="${HOME}/dotfiles" --work-tree="${HOME}" "$@"
 }
 ```
 
