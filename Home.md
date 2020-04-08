@@ -3,10 +3,15 @@ All git commands will work, as long as `.` is **not** provided as one of the arg
 
 ### This goes in your shell's rc file
 ```bash
+alias dots='dotfiles'
 dotfiles () {
+  if test "$#" -eq "0"; then
+    dotfiles status
+    return 0
+  fi
   for var in "$@"; do
     if test "${var}" = "."; then
-      printf "STOP."
+      printf "\'.\' argument disabled by dotfiles git wrapper."
       return 1
     fi
   done
@@ -69,5 +74,6 @@ dotfiles config status.showUntrackedFiles no
 ```bash
 dotfiles add .vimrc .config/alacritty/alacritty.yml
 dotfiles commit -m "Added .vimrc and alacritty.yml"
-dotfiles push
+# The first time you push from a new machine you will have to run this, if you have pushed before you can simply run `dotfiles push`
+dotfiles push --set-upstream origin master
 ```
