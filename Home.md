@@ -8,7 +8,7 @@ Not really sure if this is required...\
 ```bash
 dotfiles () {
   for var in "$@"; do
-    if test "${var}" = "."; then
+    if test "${var}" = "." -o "${var}" = "*"; then
       printf "STOP."
       return 1
     fi
