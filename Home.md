@@ -8,7 +8,7 @@ Not really sure if this is required...\
 ```bash
 dotfiles () {
   for var in "$@"; do
-    if test "${var}" = "." -o "${var}" = "*"; then
+    if test "${var}" = "."; then
       printf "STOP."
       return 1
     fi
@@ -33,7 +33,7 @@ dotfiles checkout # See next section if this failed.
 # Disable untracked files in `git status`
 dotfiles config --local status.showUntrackedFiles no
 
-# 
+# Get yo files
 dotfiles checkout
 ```
 
