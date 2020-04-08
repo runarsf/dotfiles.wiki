@@ -1,12 +1,6 @@
 This repository includes a wrapper around git to make management of dotfiles easier, using git bare repositories.\
 All git commands will work, as long as `.` is **not** provided as one of the arguments.
 
-Inspiration taken from:\
-https://www.atlassian.com/git/tutorials/dotfiles
-
-Not really sure if this is required...\
-`echo "dotfiles" > "${HOME}/.gitignore"`
-
 ### This goes in your shell's rc file
 ```bash
 dotfiles () {
