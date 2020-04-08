@@ -4,6 +4,20 @@ https://www.atlassian.com/git/tutorials/dotfiles
 Not really sure if this is required...\
 `echo "dotfiles" > "${HOME}/.gitignore"`
 
+### This goes in your shell's rc file```bash
+git() {
+    if [ "$1" = "add" -o "$1" = "stage" ]; then
+        if [ "$2" = "." ]; then
+            printf "'git %s .' is currently disabled by your Git wrapper.\n" "$1";
+        else
+            command git "$@";
+        fi
+    else
+        command git "$@";
+    fi;
+}
+```
+
 ### Install
 ```bash
 # Go to home directory, required, as some of these commands operate with relative paths.
@@ -38,6 +52,7 @@ dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} di
 
 dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} mv {} "${bak_dir}/{}"
 ```
+
 
 ```bash
 git clone --bare git@github.com:runarsf/dotfiles.git "${HOME}/dotfiles"
