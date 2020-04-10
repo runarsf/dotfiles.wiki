@@ -33,24 +33,25 @@ dotfiles checkout # See next section if this failed.
 dotfiles config --local status.showUntrackedFiles no
 ```
 
-If `dotfiles checkout` failed, you can either:\
-&nbsp;&nbsp;a) Force a checkout and overwrite all files, recommended on new systems, most likely to succeed.\
-&nbsp;&nbsp;b) Take a backup of everything (under **~/.dotfiles-backup-{date-time}**, recommended on already established systems).\
-`a`: To force a checkout, run `dotfiles checkout --force`, then continue.\
-`b`: To take a backup:
-```bash
-# Go to home directory, required, as some of these commands operate with relative paths.
-cd "${HOME}"
+If `dotfiles checkout` failed, you can either:
+1. Force a checkout and overwrite all files, recommended on new systems, most likely to succeed.\
+To force a checkout, run `dotfiles checkout --force`, then continue.
+2. Take a backup of everything (under **~/.dotfiles-backup-{date-time}**, recommended on already established systems).\
+To take a backup:
+    
+    ```bash
+    # Go to home directory, required, as some of these commands operate with relative paths.
+    cd "${HOME}"
 
-bak_dir="${HOME}/.dotfiles-backup-$(date +'%m%d%y-%H%M%S')"
+    bak_dir="${HOME}/.dotfiles-backup-$(date +'%m%d%y-%H%M%S')"
 
-mkdir -p "${bak_dir}"
+    mkdir -p "${bak_dir}"
 
-# You may or may not have to run these two commands multiple times, depending on how many files will be checked out.
-dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} dirname {} | xargs -I{} mkdir -p "${bak_dir}/{}"
+    # You may or may not have to run these two commands multiple times, depending on how many files will be checked out.
+    dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} dirname {} | xargs -I{} mkdir -p "${bak_dir}/{}"
 
-dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} mv {} "${bak_dir}/{}"
-```
+    dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} mv {} "${bak_dir}/{}"
+    ```
 
 ### Setup script (untested)
 ```bash
