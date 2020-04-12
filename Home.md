@@ -3,6 +3,8 @@ All git commands will work, as long as `.` is **not** provided as one of the arg
 
 ### This goes in your shell's rc file
 ```bash
+# If you're using my dirtygit script (https://github.com/runarsf/dotfiles/blob/master/.local/bin/dirtygit)
+alias dirtydots='echo GIT_DIR="${HOME}/dotfiles" WORK_TREE="${HOME}" GIT_ADD="-u" dirtygit'
 alias dots='dotfiles'
 dotfiles () {
   if test "$#" -eq "0"; then
