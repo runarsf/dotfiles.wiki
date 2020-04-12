@@ -68,12 +68,12 @@ else
   dotfiles checkout 2>&1 | grep -E -e "^\s+.*$" | awk {'print $1'} | xargs -I{} mv {} "${bak_dir}/{}"
 fi
 dotfiles checkout
-dotfiles config status.showUntrackedFiles no
+dotfiles config status.showUntrackedFiles no # IMPORTANT!
 ```
 
 ### Add new file to dotfiles repo
 ```bash
-dotfiles add .vimrc .config/alacritty/alacritty.yml
+dotfiles add -u # Add unstaged files, alternatively add them individually
 dotfiles commit -m "Added .vimrc and alacritty.yml"
 # The first time you push from a new machine you will have to run this, if you have pushed before you can simply run `dotfiles push`
 dotfiles push --set-upstream origin master
