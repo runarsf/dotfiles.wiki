@@ -6,8 +6,8 @@ As `dotfiles` is just a wrapper around git, all git commands will work, as long 
 ```bash
 # Arch
 sudo pacman -Syu
-sudo pacman -S alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux yay
-yay -S wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4
+sudo pacman -S alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux picom yay
+yay -S wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 undistract-me-git
 sudo systemctl {stop,disable} lightdm
 mkdir -p ~/data
 git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
