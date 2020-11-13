@@ -6,7 +6,7 @@ As `dotfiles` is just a wrapper around git, all git commands will work, as long 
 ```bash
 # Arch
 sudo pacman -Syu
-sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux picom yay ueberzug
+sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux picom yay ueberzug ffmpegthumbnailer poppler
 yay -Syu wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 lf # undistract-me-git 
 sudo systemctl {stop,disable} lightdm
 mkdir -p ~/data
