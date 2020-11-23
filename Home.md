@@ -3,6 +3,8 @@ As `dotfiles` is just a wrapper around git, all git commands will work, as long 
 
 # Manjaro + bspwm setup quickstart
 
+[Personal deploy script](https://github.com/runarsf/dotfiles/blob/master/.config/dotfiles/deploy)
+
 ```bash
 # Arch
 sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux picom yay ueberzug mediainfo trash-cli highlight dnsutils # ffmpegthumbnailer poppler odt2txt docx2txt
