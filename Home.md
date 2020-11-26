@@ -1,7 +1,19 @@
 This article covers dotfile management using git bare repositories.\
 As `dotfiles` is just a wrapper around git, all git commands will work, as long as `.` is **not** provided as one of the arguments (this is to prevent you from accidentally adding your entire home directory).
 
-See how I use this in my [personal deploy script](https://github.com/runarsf/dotfiles/blob/master/.config/dotfiles/deploy)
+# Arch + bspwm desktop quickstart
+
+```bash
+# Arch
+sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar nitrogen tmux picom yay ueberzug mediainfo trash-cli highlight dnsutils # ffmpegthumbnailer poppler odt2txt docx2txt
+yay -Syu wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 lf glow # undistract-me-git 
+sudo systemctl {stop,disable} lightdm
+mkdir -p ~/data
+git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
+git clone git@github.com:runarsf/fonts.git ~/.fonts
+sudo fc-cache -f
+cp ~/.config/dotfiles/.sharenix.json.template ~/.sharenix.json
+```
 
 # Clone existing dotfiles
 
