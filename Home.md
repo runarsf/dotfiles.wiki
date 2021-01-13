@@ -33,6 +33,10 @@ alias dotfiles='git --git-dir="${DOT_DIR}" --work-tree="${DOT_TREE}"'
 
 # Only show tracked files in version control
 dotfiles config --local status.showUntrackedFiles no
+dotfiles config --local user.name "Runar Fredagsvik"
+dotfiles config --local user.email "runarsf@protonmail.com"
+dotfiles config --local pull.rebase false
+#dotfiles branch --set-upstream-to origin/master
 
 # Checkout your dotfiles
 # NB! If this failed, you simply have to do as git tells you to. Either delete or move the conflicting files.
