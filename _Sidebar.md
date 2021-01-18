@@ -1,1 +1,1 @@
-[BookStack](https://bookstack.runarsf.dev)
+[Notion](https://www.notion.so/runarsf/Dotfiles-7854beadfc5c4913822c73247f246fdf)
