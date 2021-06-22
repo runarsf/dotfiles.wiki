@@ -9,6 +9,7 @@ sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar 
 yay -Syu wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 lf glow picom-jonaburg-git # undistract-me-git bsp-layout
 mkdir -p ~/data
 # set up ssh keys and add to github
+ssh-keygen -t rsa -b 4096 -o -a 100 -C "<name>"
 git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
 git clone git@github.com:runarsf/fonts.git ~/.fonts
 sudo fc-cache -f
