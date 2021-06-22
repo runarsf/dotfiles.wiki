@@ -17,6 +17,7 @@ sudo fc-cache -f
 sudo systemctl {stop,disable} lightdm
 python3 -m pip install --user --upgrade pynvim
 chsh -s /bin/zsh
+# install bsp-layout
 ```
 
 # Clone existing dotfiles
