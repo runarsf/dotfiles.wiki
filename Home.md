@@ -14,6 +14,7 @@ git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
 git clone git@github.com:runarsf/fonts.git ~/.fonts
 sudo fc-cache -f
 sudo systemctl {stop,disable} lightdm
+chsh -s /bin/zsh
 ```
 
 # Clone existing dotfiles
