@@ -5,8 +5,8 @@ As `dotfiles` is just a wrapper around git, all git commands will work, as long 
 
 ```bash
 # Arch
-sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar tmux yay ueberzug mediainfo trash-cli highlight dnsutils texlive-most biber texlive-bibtexextra arandr xdo python3 stalonetray playerctl xorg-xsetroot bsp-layout jq krusader kio-extras docker docker-compose autorandr lxrandr lxappearance # ffmpegthumbnailer poppler odt2txt docx2txt picom xorg-xsetroot stalonetray
-yay -Syu wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 lf glow picom-jonaburg-git sharenix-git spotify todotxt sleek betterlockscreen tllocalmgr-git # undistract-me-git bsp-layout
+sudo pacman -Syu alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar tmux yay ueberzug mediainfo trash-cli highlight dnsutils texlive-most biber texlive-bibtexextra arandr xdo python3 stalonetray playerctl xorg-xsetroot jq krusader kio-extras docker docker-compose autorandr lxrandr lxappearance # ffmpegthumbnailer poppler odt2txt docx2txt picom xorg-xsetroot stalonetray
+yay -Syu wmutils-git dragon-drag-and-drop gllock-git ttf-font-awesome-4 lf glow picom-jonaburg-git sharenix-git spotify todotxt sleek betterlockscreen tllocalmgr-git bsp-layout # undistract-me-git bsp-layout
 # gpg --keyserver keyserver.ubuntu.com --recv-key <spotify_gpg_key>
 mkdir -p ~/data
 # set up ssh keys and add to github
