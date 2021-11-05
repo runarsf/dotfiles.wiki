@@ -23,25 +23,24 @@ chsh -s /bin/zsh
 # Clone existing dotfiles
 
 ```bash
-DOT_REPO="git@github.com:runarsf/dotfiles.git"
-DOT_DIR="${HOME}/.config/dotfiles/.git"
-DOT_TREE="${HOME}"
+DOTBARE_REPO="git@github.com:runarsf/dotfiles.git"
+DOTBARE_DIR="${HOME:-~}/.config/dotfiles/.git"
+DOTBARE_TREE="${HOME:-~}"
 
 # Create parent directories of DOT_DIR
-mkdir -p "$(dirname "${DOT_DIR}")"
+mkdir -p "$(dirname "${DOTBARE_DIR:?}")" "$(dirname "${DOTBARE_TREE:?}")"
 
 # Clone repo
-git clone --bare "${DOT_REPO}" "${DOT_DIR}"
+git clone --bare "${DOTBARE_REPO:?}" "${DOTBARE_DIR:?}"
 
 # Set up temporary alias
-alias dotfiles='git --git-dir="${DOT_DIR}" --work-tree="${DOT_TREE}"'
+alias dotfiles='git --git-dir="${DOTBARE_DIR}" --work-tree="${DOTBARE_TREE}"'
 
 # Only show tracked files in version control
 dotfiles config --local status.showUntrackedFiles no
 dotfiles config --local user.name "Runar Fredagsvik"
 dotfiles config --local user.email "runarsf@protonmail.com"
 dotfiles config --local pull.rebase false
-#dotfiles branch --set-upstream-to origin/master
 
 # Checkout your dotfiles
 # NB! If this failed, you simply have to do as git tells you to. Either delete or move the conflicting files.
