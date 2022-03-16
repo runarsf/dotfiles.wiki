@@ -1,8 +1,8 @@
 # 📦 dotfiles
 
 This page covers setup and usage of dotfile management using git bare repositories in a linux environment.\
-The `dotfiles` command (and its derivatives) is just a wrapper around git that makes using git bare repositories a lot less painful.\
-In short, a git bare repository is no different from a normal git repository, other than that the .git folder is located somewhere else. In my setup, I prefer to keep the .git folder in *~/.config/dotfiles/.git* to keep my home directory uncluttered.
+In short, a git bare repository is no different from a normal git repository, other than that the .git directory can be located somewhere else. In my setup, I prefer to keep the .git folder in *~/.config/dotfiles/.git* to keep my home directory uncluttered. \
+The `dotfiles` command (and its derivatives) is just a wrapper around git that makes using git bare repositories a lot less painful.
 
 
 ## 🚀 Quickstart
