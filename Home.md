@@ -107,7 +107,7 @@ It also includes a few optional steps I generally use when setting up a new syst
         The first time pushing changes you have to run `dotfiles push --set-upstream origin main`.
 
 
-## Stuff and things
+## 🧰 Other stuff and things
 
 - To add semi-automatic change commits —
 
