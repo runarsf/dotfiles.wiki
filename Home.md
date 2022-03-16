@@ -7,18 +7,18 @@ In short, a git bare repository is no different from a normal git repository, ot
 
 ## 🚀 Quickstart
 
-These short instructions assume you've already set up a repository to use as a bare repository, as mentioned in [](#).\
-It also includes a couple optional steps that i generally use when setting up a new system.
+These short instructions assume you've already set up a repository to use as a bare repository, as mentioned in [🍱 Setting up from scratch](#-setting-up-from-scratch).\
+It also includes a few optional steps I generally use when setting up a new system.
 
 1. Install packages<sup>[[1](#packages)]</sup>
 
-2. Set up ssh key and add to [GitHub](https://github.com/settings/tokens)
+2. Set up ssh key and add to [GitHub](https://github.com/settings/tokens) —
 
     ```bash
     ssh-keygen -t rsa -b 4096 -o -a 100 -C "runarsf"
     ```
 
-3. Set up dotfiles-*dependencies*
+3. Set up dotfiles-*dependencies* (varies from setup to setup) —
 
     ```bash
     mkdir -p ~/data
@@ -26,20 +26,25 @@ It also includes a couple optional steps that i generally use when setting up a 
     git clone git@github.com:runarsf/fonts.git ~/.fonts
     sudo fc-cache -f
     python3 -m pip install --user --upgrade pynvim
+    # Import GPG key
+    gpg --list-keys
+    pass init <key id>
+    pass insert Screenshot/XBB_TOKEN
     ```
 
-4. Disable that annoying display manager
+4. Disable that annoying display manager —
 
-    In my configuration, starting X is handled by `startx`, which is automatically run when you're logging in on TTY1, see [.xinitrc](https://github.com/runarsf/dotfiles/blob/master/.xinitrc).
+    In my configuration, starting X is handled by `startx`, which is automatically run when you're logging in on TTY1, see [.xinitrc](https://github.com/runarsf/dotfiles/blob/master/.xinitrc).\
+    Note that if you run `xfce4-powermanager`, `xfce4-screensaver` will still magically show up for some questionable reason to greet you with a lockscreen when you're idle.
 
     ```bash
     sudo systemctl {stop,disable} {lightdm,gdm,sddm}
     ```
 
-5. Set default shell
+5. Set the default shell —
 
     ```bash
-chsh -s /bin/zsh
+    chsh -s /bin/zsh
     ```
 
 
@@ -102,15 +107,15 @@ chsh -s /bin/zsh
         The first time pushing changes you have to run `dotfiles push --set-upstream origin main`.
 
 
-## Utilities
+## Stuff and things
 
-- To add semi-automatic change commits:
+- To add semi-automatic change commits —
 
     1. Download [dirtygit](https://github.com/runarsf/dotfiles/blob/master/.local/bin/dirtygit) to a directory in your $PATH.
     
     2. Add this alias to your shell's configuration file (e.g. [~/.zshrc](https://github.com/runarsf/dotfiles/blob/master/.config/zsh/.zshrc)): `alias dirtydots="dirtygit --git-dir '${DOTBARE_DIR}' --work-tree '${DOTBARE_TREE}' --git-add '-u'"`.
 
-- I replaced the `dotfiles` alias with a function that runs `dotfiles status` when no arguments are provided
+- I replaced the `dotfiles` alias with a function that runs `dotfiles status` when no arguments are provided —
 
     ```bash
     dotfiles () {
