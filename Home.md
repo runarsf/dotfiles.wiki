@@ -135,6 +135,6 @@ It also includes a few optional steps I generally use when setting up a new syst
 
 
 <br><hr>
-[<a name="packages">1</a>] Packages:\
+[<a name="packages" href="#packages">1</a>] Packages:\
 &nbsp;&nbsp;&nbsp;&nbsp;`sudo pacman -Syu zsh alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar tmux yay ueberzug mediainfo trash-cli highlight dnsutils texlive-most biber texlive-bibtexextra arandr xdo python3 python-pip stalonetray playerctl xorg-xsetroot jq krusader kio-extras docker docker-compose autorandr lxrandr lxappearance acpi # ffmpegthumbnailer poppler odt2txt docx2txt picom xorg-xsetroot stalonetray`\
 &nbsp;&nbsp;&nbsp;&nbsp;`yay -Syu wmutils-git dragon-drop gllock-git ttf-font-awesome-4 lf glow picom-jonaburg-git sharenix-git spotify todotxt sleek betterlockscreen tllocalmgr-git bsp-layout # undistract-me-git bsp-layout`
