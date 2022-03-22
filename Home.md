@@ -26,7 +26,12 @@ It also includes a few optional steps I generally use when setting up a new syst
     git clone git@github.com:runarsf/fonts.git ~/.fonts
     sudo fc-cache -f
     python3 -m pip install --user --upgrade pynvim
-    # Import GPG key
+
+    # Import/create GPG key for pass
+    #   Export public key: gpg --output public.pgp --armor --export root@runarsf.dev
+    #   Generate: gpg --full-generate-key
+    #   Export secret key: gpg --output backupkeys.pgp --armor --export-secret-keys --export-options export-backup root@runarsf.dev
+    #   List keys: gpg --list-secret-keys --keyid-format=long
     gpg --list-keys
     pass init <key id>
     pass insert Screenshot/XBB_TOKEN
