@@ -7,7 +7,7 @@ The `dotfiles` command (and its derivatives) is just a wrapper around git that m
 
 ## 🚀 Quickstart
 
-These short instructions assume you've already set up a repository to use as a bare repository, as mentioned in [🍱 Setting up from scratch](#-setting-up-from-scratch).\
+These short instructions assume you've already set up a repository to use for your dotfiles, as mentioned in [🍱 Setting up from scratch](#-setting-up-from-scratch).\
 It also includes a few optional steps I generally use when setting up a new system.
 
 1. Install packages<sup>[[1](#packages)]</sup>
