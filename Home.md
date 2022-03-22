@@ -32,8 +32,11 @@ It also includes a few optional steps I generally use when setting up a new syst
     #   Generate: gpg --full-generate-key
     #   Export secret key: gpg --output backupkeys.pgp --armor --export-secret-keys --export-options export-backup root@runarsf.dev
     #   List keys: gpg --list-secret-keys --keyid-format=long
+    #   Import (sec): gpg --allow-secret-key-import --import sec.gpg
+    #   Import (pub): gpg --import pub.gpg
+    #   Trust: gpg --edit-key <key_id>; trust; 5; quit
     gpg --list-keys
-    pass init <key id>
+    pass init <key_id>
     pass insert Screenshot/XBB_TOKEN
     ```
 
