@@ -56,7 +56,7 @@ It also includes a few optional steps I generally use when setting up a new syst
     ```
 
 
-## 🍱 Setting up from scratch
+## 🍱 Setting up from existing repo
 
 1. Set environment variables and alias —
 
