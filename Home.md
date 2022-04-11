@@ -152,6 +152,6 @@ It also includes a few optional steps I generally use when setting up a new syst
 
 <br><hr>
 [<a name="packages" href="#packages">1</a>] Packages:\
-&nbsp;&nbsp;&nbsp;&nbsp;`sudo pacman -Syu; sudo pacman -S paru zsh alacritty bspwm sxhkd rofi base-devel pass dunst vim neovim polybar tmux ueberzug trash-cli highlight dnsutils acpi autorandr arandr lxrandr lxappearance python3 python-pip playerctl jq docker docker-compose xorg-xsetroot xdo xdotool xorg-xbacklight xprintidle wmctrl trayer-srg starship ripgrep # mediainfo texlive-most biber texlive-bibtexextra`\
+&nbsp;&nbsp;&nbsp;&nbsp;`sudo pacman -Syu; sudo pacman -S paru zsh alacritty bspwm sxhkd rofi base-devel pass dunst vim neovim polybar tmux ueberzug trash-cli highlight dnsutils acpi autorandr arandr lxrandr lxappearance python3 python-pip playerctl jq docker docker-compose xorg-xsetroot xdo xdotool xorg-xbacklight xprintidle numlockx wmctrl trayer-srg starship ripgrep # mediainfo texlive-most biber texlive-bibtexextra`\
 &nbsp;&nbsp;&nbsp;&nbsp;`paru -Syu; paru -S wmutils-git dragon-drop ttf-font-awesome-4 lf picom-jonaburg-git spotify betterlockscreen bsp-layout eww-git # tllocalmgr-git glow colorgrab ttf-font-awesome-4`\
 &nbsp;&nbsp;&nbsp;&nbsp;`python -m pip install 'xonsh[full]'`
