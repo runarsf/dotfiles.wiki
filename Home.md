@@ -24,8 +24,16 @@ It also includes a few optional steps I generally use when setting up a new syst
     mkdir -p ~/data
     git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
     git clone git@github.com:runarsf/fonts.git ~/.fonts
-    sudo fc-cache -f
+    fc-cache -f
     python3 -m pip install --user --upgrade pynvim
+
+    git clone git@github.com:runarsf/gnup.git ~/data/gnup
+    cd ~/data/gnup
+    sudo make install
+
+    git clone git@github.com:runarsf/screenshot.git ~/data/screenshot
+    cd ~/data/screenshot
+    sudo make install
 
     # Import/create GPG key for pass
     #   Export public key: gpg --output public.pgp --armor --export root@runarsf.dev
@@ -144,6 +152,6 @@ It also includes a few optional steps I generally use when setting up a new syst
 
 <br><hr>
 [<a name="packages" href="#packages">1</a>] Packages:\
-&nbsp;&nbsp;&nbsp;&nbsp;`sudo pacman -Syu zsh alacritty bspwm sxhkd rofi base-devel dunst vim neovim polybar tmux yay ueberzug mediainfo trash-cli highlight dnsutils texlive-most biber texlive-bibtexextra arandr xdo python3 python-pip stalonetray playerctl xorg-xsetroot jq krusader kio-extras docker docker-compose autorandr lxrandr lxappearance acpi xdotool trayer-srg`\
-&nbsp;&nbsp;&nbsp;&nbsp;`yay -Syu wmutils-git dragon-drop ttf-font-awesome-4 lf glow picom-jonaburg-git spotify betterlockscreen tllocalmgr-git bsp-layout eww-git colorgrab`\
+&nbsp;&nbsp;&nbsp;&nbsp;`sudo pacman -Syu; sudo pacman -S paru zsh alacritty bspwm sxhkd rofi base-devel pass dunst vim neovim polybar tmux ueberzug trash-cli highlight dnsutils acpi autorandr arandr lxrandr lxappearance python3 python-pip playerctl jq docker docker-compose xorg-xsetroot xdo xdotool xorg-xbacklight xprintidle wmctrl trayer-srg starship ripgrep # mediainfo texlive-most biber texlive-bibtexextra`\
+&nbsp;&nbsp;&nbsp;&nbsp;`paru -Syu; paru -S wmutils-git dragon-drop ttf-font-awesome-4 lf picom-jonaburg-git spotify betterlockscreen bsp-layout eww-git # tllocalmgr-git glow colorgrab ttf-font-awesome-4`\
 &nbsp;&nbsp;&nbsp;&nbsp;`python -m pip install 'xonsh[full]'`
