@@ -87,7 +87,7 @@ It also includes a few optional steps I generally use when setting up a new syst
     ```
     
     If the remote (`${DOTBARE_REPO}`) is already configured (non-empty), you should run `dotfiles checkout` after cloning.
-    If you have local files that are conflicting with the remote files, you should remove all local files and run `docker checkout` again. Alternatively, if you just want to overwrite all local files with the remote files, you can run `dotfiles checkout --force` (only recommended on newly installed systems).
+    If you have local files that are conflicting with the remote files, you should remove all local files and run `dotfiles checkout` again. Alternatively, if you just want to overwrite all local files with the remote files, you can run `dotfiles checkout --force` (only recommended on newly installed systems).
     
     ```bash
     $ dotfiles checkout
