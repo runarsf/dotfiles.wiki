@@ -103,6 +103,7 @@ It also includes a few optional steps I generally use when setting up a new syst
 
     ```bash
     dotfiles config --local status.showUntrackedFiles no
+    dotfiles config --local core.hooksPath "${XDG_CONFIG_HOME:-${HOME:-~}/.config}/dotfiles/hooks"
     dotfiles config --local user.name "Runar Fredagsvik"
     dotfiles config --local user.email "root@runarsf.dev"
     dotfiles config --local pull.rebase false
