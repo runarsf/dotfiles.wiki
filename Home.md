@@ -15,10 +15,10 @@ It also includes a few optional steps I generally use when setting up a new syst
 2. Set up ssh key and add to [GitHub](https://github.com/settings/tokens) —
 
     ```bash
-    ssh-keygen -t rsa -b 4096 -o -a 100 -C "runarsf"
+    ssh-keygen -t ssh-ed25519 -b 4096 -o -a 100 -C "runarsf"
     ```
 
-3. Set up dotfiles-*dependencies* (varies from setup to setup) —
+3. Set up dependencies —
 
     ```bash
     mkdir -p ~/data
@@ -26,10 +26,6 @@ It also includes a few optional steps I generally use when setting up a new syst
     git clone git@github.com:runarsf/fonts.git ~/.fonts
     fc-cache -f
     python3 -m pip install --user --upgrade pynvim
-
-    git clone git@github.com:runarsf/gnup.git ~/data/gnup
-    cd ~/data/gnup
-    sudo make install
 
     git clone git@github.com:runarsf/screenshot.git ~/data/screenshot
     cd ~/data/screenshot
@@ -48,7 +44,7 @@ It also includes a few optional steps I generally use when setting up a new syst
     pass insert Screenshot/XBB_TOKEN
     ```
 
-4. Disable that annoying display manager —
+4. Disable display manager —
 
     In my configuration, starting X is handled by `startx`, which is automatically run when you're logging in on TTY1, see [.xinitrc](https://github.com/runarsf/dotfiles/blob/master/.xinitrc).\
     Note that if you run `xfce4-powermanager`, `xfce4-screensaver` will still magically show up for some questionable reason to greet you with a lockscreen when you're idle.
