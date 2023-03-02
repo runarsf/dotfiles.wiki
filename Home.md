@@ -107,6 +107,8 @@ It also includes a few optional steps I generally use when setting up a new syst
     dotfiles config --local user.name "Runar Fredagsvik"
     dotfiles config --local user.email "root@runarsf.dev"
     dotfiles config --local pull.rebase false
+
+    dotfiles submodule update --init --recursive
     ```
 
 5. Now you can begin conveniently ricing your system —
