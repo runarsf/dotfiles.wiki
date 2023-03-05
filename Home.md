@@ -64,25 +64,25 @@ It also includes a few optional steps I generally use when setting up a new syst
 
 1. Set environment variables and alias —
 
-    *You should make this section persistent (except `${DOTBARE_REPO}`), by exporting them from your shell's configuration file (e.g. [~/.zshrc](https://github.com/runarsf/dotfiles/blob/master/.config/zsh/.zshrc)).*\
+    *You should make this section persistent (except `${DOTFILES_REPO}`), by exporting them from your shell's configuration file (e.g. [~/.zshrc](https://github.com/runarsf/dotfiles/blob/master/.config/zsh/.zshrc)).*\
     Enter the following commands in a terminal:
 
     ```bash
-    DOTBARE_REPO="git@github.com:runarsf/dotfiles.git"
-    DOTBARE_TREE="${HOME:-~}"
-    DOTBARE_DIR="${XDG_CONFIG_HOME:-${HOME:-~}/.config}/dotfiles/.git"
-    alias dotfiles='git --git-dir="${DOTBARE_DIR:?}" --work-tree="${DOTBARE_TREE:?}"'
+    DOTFILES_REPO="git@github.com:runarsf/dotfiles.git"
+    DOTFILES_TREE="${HOME:-~}"
+    DOTFILES_DIR="${XDG_CONFIG_HOME:-${HOME:-~}/.config}/dotfiles/.git"
+    alias dotfiles='git --git-dir="${DOTFILES_DIR:?}" --work-tree="${DOTFILES_TREE:?}"'
     ```
 
-2. Ensure the git-bare and tree directories exist: `mkdir -p "$(dirname "${DOTBARE_DIR:?}")" "$(dirname "${DOTBARE_TREE:?}")"`
+2. Ensure the git-bare and tree directories exist: `mkdir -p "$(dirname "${DOTFILES_DIR:?}")" "$(dirname "${DOTFILES_TREE:?}")"`
 
 3. Clone the repository —
 
     ```bash
-    git clone --bare "${DOTBARE_REPO:?}" "${DOTBARE_DIR:?}"
+    git clone --bare "${DOTFILES_REPO:?}" "${DOTFILES_DIR:?}"
     ```
     
-    If the remote (`${DOTBARE_REPO}`) is already configured (non-empty), you should run `dotfiles checkout` after cloning.
+    If the remote (`${DOTFILES_REPO}`) is already configured (non-empty), you should run `dotfiles checkout` after cloning.
     If you have local files that are conflicting with the remote files, you should remove all local files and run `dotfiles checkout` again. Alternatively, if you just want to overwrite all local files with the remote files, you can run `dotfiles checkout --force` (only recommended on newly installed systems).
     
     ```bash
@@ -112,7 +112,7 @@ It also includes a few optional steps I generally use when setting up a new syst
     **A couple things to note:**
     - For your own sanity's sake, **don't** run `dotfiles add .`.
         While you only see changes you've made to the already added files (ref. `status.showUntrackedFiles`), attempting to add `.` will still let you add everything in your current directory — so *~ don't ~*.
-    - All files you want to add to the repo have to be in the `${DOTBARE_TREE}` directory (recursively).
+    - All files you want to add to the repo have to be in the `${DOTFILES_TREE}` directory (recursively).
 
     **Useful commands:**
     - Add a new/changed file: `dotfiles add .config/bspwm/bspwmrc`
@@ -128,7 +128,7 @@ It also includes a few optional steps I generally use when setting up a new syst
 
     1. Download [dirtygit](https://github.com/runarsf/dotfiles/blob/master/.local/bin/dirtygit) to a directory in your $PATH.
     
-    2. Add this alias to your shell's configuration file (e.g. [~/.zshrc](https://github.com/runarsf/dotfiles/blob/master/.config/zsh/.zshrc)): `alias dirtydots="dirtygit --git-dir '${DOTBARE_DIR}' --work-tree '${DOTBARE_TREE}' --git-add '-u'"`.
+    2. Add this alias to your shell's configuration file (e.g. [~/.zshrc](https://github.com/runarsf/dotfiles/blob/master/.config/zsh/.zshrc)): `alias dirtydots="dirtygit --git-dir '${DOTFILES_DIR}' --work-tree '${DOTFILES_TREE}' --git-add '-u'"`.
 
 - I replaced the `dotfiles` alias with a function that runs `dotfiles status` when no arguments are provided —
 
@@ -137,7 +137,7 @@ It also includes a few optional steps I generally use when setting up a new syst
       if test "${#}" -eq "0"; then
         set -- status
       fi
-      git --git-dir="${DOTBARE_DIR}" --work-tree="${DOTBARE_TREE}" "${@}"
+      git --git-dir="${DOTFILES_DIR}" --work-tree="${DOTFILES_TREE}" "${@}"
     }
     ```
 
