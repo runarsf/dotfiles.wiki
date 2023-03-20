@@ -23,8 +23,8 @@ It also includes a few optional steps I generally use when setting up a new syst
     ```bash
     mkdir -p ~/data
     git clone git@github.com:runarsf/wallpapers.git ~/data/wallpapers
-    git clone git@github.com:runarsf/fonts.git ~/.fonts
-    fc-cache -f
+    git clone git@github.com:runarsf/fonts.git ~/.local/share/fonts
+    fc-cache -vf
     python3 -m pip install --user --upgrade pynvim
 
     git clone git@github.com:runarsf/screenshot.git ~/data/screenshot
