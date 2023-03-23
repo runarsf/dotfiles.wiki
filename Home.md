@@ -31,6 +31,9 @@ It also includes a few optional steps I generally use when setting up a new syst
     cd ~/data/screenshot
     sudo make install
 
+    sudo pacman -Syu
+    sudo pacman -S git xorg-server xorg-apps xorg-xinit xorg-xmessage libx11 libxft libxinerama libxrandr libxss pkgconf trayer-srg dmenu
+
     # Import/create GPG key for pass
     #   Export public key: gpg --output public.pgp --armor --export root@runarsf.dev
     #   Generate: gpg --full-generate-key
@@ -105,6 +108,12 @@ It also includes a few optional steps I generally use when setting up a new syst
     dotfiles config --local pull.rebase false
 
     dotfiles submodule update --init --recursive
+
+    cd "${XDG_CONFIG_HOME:-${HOME:-~}/.config}/xmonad"
+    stack install
+    xmonad --recompile
+
+    startx
     ```
 
 5. Now you can begin conveniently ricing your system —
