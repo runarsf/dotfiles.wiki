@@ -77,7 +77,7 @@ It also includes a few optional steps I generally use when setting up a new syst
     alias dotfiles='git --git-dir="${DOTFILES_DIR:?}" --work-tree="${DOTFILES_TREE:?}"'
     ```
 
-2. Ensure the git-bare and tree directories exist: `mkdir -p "$(dirname "${DOTFILES_DIR:?}")" "$(dirname "${DOTFILES_TREE:?}")"`
+2. Ensure the git-bare and tree directories exist: `mkdir -p "$(dirname "${DOTFILES_DIR:?}")" "${DOTFILES_TREE:?}"`
 
 3. Clone the repository —
 
